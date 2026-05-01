@@ -1,0 +1,304 @@
+@forward '../../public/assets/css/bootstrap.css';
+@forward '../../public/assets/css/spacing.css';
+@forward '../../public/assets/css/font-awesome-pro.css';
+@forward '../../public/assets/scss/main.scss';
+
+/* Video modal style */
+.video-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.video-modal-container {
+  width: 90%;
+  max-width: 1200px;
+  position: relative;
+}
+
+.video-modal-iframe {
+  width: 100%;
+  height: 70vh;
+  min-height: 500px;
+  border: none;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.video-modal-close {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  color: white;
+  font-size: 30px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.video-modal-close:hover {
+  transform: scale(1.2);
+}
+
+/* Click outside to close */
+.video-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+}
+
+/* Custom service image height */
+.tp-service-thumb img {
+  height: 450px !important;
+  object-fit: cover !important;
+  width: auto !important;
+
+  @media (max-width: 767px) {
+    height: 350px !important;
+  }
+}
+
+/* Flipbook Styles */
+.flipbook-outer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 3000px;
+}
+
+.flipbook-viewport {
+  position: relative;
+  width: 1000px; /* Standard spread width */
+  height: 625px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-actual {
+  position: relative;
+  width: 500px;
+  height: 100%;
+  transform-style: preserve-3d;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.6);
+  margin-left: 500px;
+}
+
+.book-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(90deg, #111 0%, #333 50%, #111 100%);
+  z-index: 1000;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 1);
+}
+
+.sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.sheet.flipped {
+  transform: rotateY(-180deg);
+}
+
+.face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background: #000;
+  overflow: hidden;
+  border-radius: 0 10px 10px 0;
+  box-shadow: inset -10px 0 30px rgba(0, 0, 0, 0.2);
+}
+
+.face.back {
+  transform: rotateY(180deg);
+  border-radius: 10px 0 0 10px;
+  box-shadow: inset 10px 0 30px rgba(0, 0, 0, 0.2);
+}
+
+.page-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, 0.2) 100%);
+  transition: opacity 1.8s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sheet.flipped .face.front .page-shadow {
+  opacity: 0.5;
+}
+
+.sheet:hover .page-corner {
+  opacity: 1;
+  transform: scale(1.3) rotate(-8deg);
+}
+
+.page-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, 0.05) 50%, rgba(0, 0, 0, 0.3) 100%);
+  opacity: 0.5;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 50;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+}
+
+.book-nav {
+  position: absolute;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(196, 159, 81, 0.15);
+  border: 1px solid rgba(196, 159, 81, 0.4);
+  color: #C49F51;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transform: translateY(-50%);
+  z-index: 2000;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.book-nav.prev {
+  left: 0;
+}
+
+.book-nav.next {
+  right: 0;
+}
+
+.book-nav:hover:not(:disabled) {
+  background: #C49F51;
+  color: #000;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.book-nav:disabled {
+  opacity: 0.1;
+  cursor: not-allowed;
+}
+
+.book-dots {
+  display: flex;
+  gap: 12px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dot.active {
+  background: #C49F51;
+  transform: scale(1.4);
+  box-shadow: 0 0 15px rgba(196, 159, 81, 0.5);
+}
+
+/* End of Flipbook Styles */
+
+@media (max-width: 1024px) {
+  .tp-flipbook-area {
+    display: none !important;
+  }
+}
+
+/* Footer Social & Layout Fixes */
+.ai-footer-social-container {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 25px !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    margin-top: 15px;
+    width: 100% !important;
+    max-width: 250px !important; /* Force a reasonable width */
+    min-width: 200px !important;
+    
+    a {
+        display: inline-flex !important;
+        width: auto !important;
+        height: auto !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #ffffff !important;
+        opacity: 1 !important;
+        text-decoration: none !important;
+        transition: all 0.3s ease;
+        padding: 0 !important;
+        margin: 0 !important;
+        
+        &:hover {
+            transform: translateY(-3px);
+            opacity: 0.8 !important;
+        }
+        
+        svg {
+            width: 20px !important;
+            height: 20px !important;
+            filter: brightness(0) invert(1) !important;
+            display: block !important;
+            
+            path, circle, rect {
+                stroke-width: 1.5 !important;
+            }
+        }
+    }
+}
+
+.ai-footer-widget-title-sm {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+}
+
+.ai-footer-contact-item a {
+    color: rgba(255, 255, 255, 0.8) !important;
+    &:hover {
+        color: #ffffff !important;
+    }
+}/* Force cache bust */
